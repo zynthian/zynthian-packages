@@ -6,7 +6,7 @@ its images (`Art/`) and, usually, a script that installs it. The zynthian web co
 + Browse the catalog with [this tool](https://zynthian.github.io/zynthian-packages/).
 + Contributors add or update packages by sending **pull requests** to this repository.
 + No package data is stored here. The data (sounds, plugins, widgets...) lives elsewhere: a GitHub repository, a
-  GitHub release, or `os.zynthian.org`.
+  GitHub release, or any other storage service.
 + `packages.json` (the catalog index used by the browse tool) is regenerated automatically after each merge into
   `main`. Don't edit it by hand.
 
