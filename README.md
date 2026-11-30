@@ -2,7 +2,7 @@
 
 This repository is the official zynthian package catalog. Each package is a folder with its metadata (`info.yml`),
 its images (`Art/`) and, usually, a script that installs it. The zynthian web configuration tool (webconf, page
-"Extra Packages") reads this catalog to list, install, update and remove packages.
+"Library->Packages") reads this catalog to list, install, update and remove packages.
 
 + Browse the catalog with [this tool](https://zynthian.github.io/zynthian-packages/).
 + Contributors add or update packages by sending **pull requests** to this repository.
