@@ -1,0 +1,12 @@
+title: "FM1Player"
+version: "0.2.1"
+icon: "Art/fm1.jpg"
+author: "Ronald Summers and contributors"
+license: "GPL-3.0-only"
+source_url: "https://github.com/ronsum/fm1player-zynthian.git"
+size: "7.4 MB"
+content: "zynthian-plugins/lv2/fm1player.lv2"
+description: "Plays the firmwares of the FM-1 synthesizer, showing their own screen.<br/>
+
+An instrument that runs FM-1 firmware cores (the loadable modules of FM1VST) with nine firmwares: ChoralRoot, CoralFlower, Felucca, FMini, GR!MM, Echofield, Mutable Dreams, Vector37 and ZEN-1. Choose the firmware with the Firmware control, even while playing. The widget shows the firmware's own 240 x 240 screen, and the zynthian knobs turn the FM-1's endless knobs (Select, Knob 1 to 4, Algorithm, Presets), press its 14 buttons and set its MASTER level. MIDI goes to the firmware's MIDI input as on the unit, or, with Notes as keys, notes F3 to G5 play the panel's 27 keys. Each firmware keeps its own saved sounds and settings. One FM1Player per chain. Each firmware keeps its own licence (GPL-3.0, MIT, MPL-2.0...): see NOTICE and SOURCES.txt in the bundle.
+"
