@@ -13,7 +13,7 @@ source $ZYNTHIAN_DIR/zynthian-packages/zynpackage_lib.sh
 PACKAGE_TYPE="lv2_plugin"
 GITHUB="ronsum/fm1player-zynthian"
 # Release tag (vX.Y.Z), or empty: no release yet, install the latest build of the default branch
-VERSION="v0.2.1"
+VERSION="v0.2.2"
 SYMBOL="fm1player"
 PLUGIN_URI="urn:fm1player:lv2"
 
