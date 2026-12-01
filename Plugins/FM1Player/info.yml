@@ -1,6 +1,6 @@
 title: "FM1Player"
 version: "0.2.1"
-icon: "Art/fm1.jpg"
+icon: "Art/fm1.png"
 author: "Ronald Summers and contributors"
 license: "GPL-3.0-only"
 source_url: "https://github.com/ronsum/fm1player-zynthian.git"
