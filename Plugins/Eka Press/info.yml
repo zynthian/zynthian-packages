@@ -1,0 +1,12 @@
+title: "Eka Press"
+version: "0.1.3"
+icon: "Art/eka_press.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/zynthian-eka.git"
+size: "118 KB"
+content: "zynthian-plugins/lv2/eka-press.lv2"
+description: "Single-band live compressor.<br/>
+
+Four compressor characters (<code>Clean</code>, <code>Opto</code>, <code>Punch</code>, <code>Glue</code>), <code>SC HPF</code> (<code>20..500 Hz</code>), <code>Stereo Link</code>, <code>Auto Release</code>, <code>SC Listen</code>, analog <code>Drive</code>, <code>Auto Makeup</code>, parallel <code>Mix</code>, <code>-0.3 dBFS</code> <code>Soft Clip</code>, click-free <code>Bypass</code>, an interactive Transfer Curve + scrolling Gain-Reduction timeline widget, and 10 factory presets.
+"

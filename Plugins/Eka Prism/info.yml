@@ -1,0 +1,12 @@
+title: "Eka Prism"
+version: "0.1.3"
+icon: "Art/eka_prism.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/zynthian-eka.git"
+size: "182 KB"
+content: "zynthian-plugins/lv2/eka-prism.lv2"
+description: "Dual-chain morphing &amp; modulated multi-model filter.<br/>
+
+Two independent morphing filter chains (<strong>Filter A</strong> &amp; <strong>Filter B</strong>) with 6 filter models (<code>SVF Morph</code> LP↔BP↔HP↔Notch, 24 dB <code>Ladder</code> with bass compensation, <code>MS-20 Scream</code>, tuned <code>Comb</code> resonator, <code>Formant</code> vowel A-E-I-O-U, and 6-stage <code>Phaser</code>), 3 routings (<code>Serial A&gt;B</code>, <code>Parallel A+B</code> with <code>Phase Invert B</code>, <code>Stereo L/R</code>), <code>Link B</code> (<code>Free / Offset / Mirror</code>), a 7-shape tempo-synced LFO (<code>Sine</code>, <code>Tri</code>, <code>Saw</code>, <code>Square</code>, <code>S&amp;H</code>, <code>Chaos</code>, <code>Step 8</code>) with <code>0..180°</code> A/B phase offset and audio-rate FM up to <code>40 Hz</code>, an input <code>Envelope Follower</code>, analog pre-<code>Drive</code>, MIDI note tracking, a live dual frequency-response graph + X-Y performance pad, and 12 factory presets.
+"

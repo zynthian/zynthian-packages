@@ -1,0 +1,12 @@
+title: "Eka Space"
+version: "0.1.3"
+icon: "Art/eka_space.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/zynthian-eka.git"
+size: "149 KB"
+content: "zynthian-plugins/lv2/eka-space.lv2"
+description: "3D stereo soundstage, widener &amp; spatial modulator.<br/>
+
+2D stage positioning (<code>Pan</code>, <code>Width</code> <code>0..300%</code>, <code>Depth</code>, spectral <code>Tilt</code>), five stereo expansion engines (<code>M/S</code>, mono-safe <code>Comb</code>, psychoacoustic <code>Haas</code>, quadrature <code>Dimension</code>, 4-stage all-pass <code>Vortex</code>) with 4-tap early reflections (<code>Room</code>), tempo-synced spatial LFO trajectories (<code>Pan</code>, <code>Breathe</code>, <code>Orbit</code>, <code>Figure-8</code>, <code>Drift</code>), <code>Bass Mono</code> low-end anchor (<code>20..500 Hz</code>), <code>Side HPF</code> / <code>Side Air</code>, dynamic <code>Env Width</code>, <code>Audition</code> (<code>Stereo/Mono/Mid/Side</code>), <code>SafePhase</code> anti-cancellation guard, a dedicated live <strong>FX</strong> X-Y screen (<code>Pan FX</code>, <code>Width FX</code>, <code>Spin FX</code>), and 10 factory presets.
+"
