@@ -1,12 +1,12 @@
 title: "Eka Echo"
-version: "0.1"
+version: "0.1.3"
 icon: "Art/eka_echo.png"
 author: "dmtry3"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
-size: "179 KB"
+size: "160 KB"
 content: "zynthian-plugins/lv2/eka-echo.lv2"
-description: "Stereo & polyrhythmic live delay.<br/>
+description: "Stereo &amp; polyrhythmic live delay.<br/>
 
-Independent L/R Hermite-interpolated delay (`5..2500 ms`) with BPM sync (`1/64..1 bar`), four characters (`Clean`, `Tape` with capstan motor inertia, `BBD`, `Diff`), three stereo routings (`Stereo`, `PingPong`, `Cross`), loop `HPF`/`LPF`, `Drive`, `Diffuse`, LFO modulation, `Duck`, `Freeze`, `Trails`, a dedicated live **FX** X-Y screen (`Time FX`, `Filter FX`, `Wash FX`, `SNAP 0` spring mode, MIDI-mappable `FX Zero`), and 10 factory presets.
+Independent L/R Hermite-interpolated delay (<code>5..2500 ms</code>) with BPM sync (<code>1/64..1 bar</code>), four characters (<code>Clean</code>, <code>Tape</code> with capstan motor inertia, <code>BBD</code>, <code>Diff</code>), three stereo routings (<code>Stereo</code>, <code>PingPong</code>, <code>Cross</code>), loop <code>HPF</code>/<code>LPF</code>, <code>Drive</code>, <code>Diffuse</code>, LFO modulation, <code>Duck</code>, <code>Freeze</code>, <code>Trails</code>, a dedicated live <strong>FX</strong> X-Y screen (<code>Time FX</code>, <code>Filter FX</code>, <code>Wash FX</code>, <code>SNAP 0</code> spring mode, MIDI-mappable <code>FX Zero</code>), and 10 factory presets.
 "
