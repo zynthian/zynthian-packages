@@ -4,12 +4,16 @@ author: "Nicolaz71"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/Nicolaz71/zynthian-widgets"
 content: "zynthian-plugins/lv2-widgets/kr106_gui-zyngui.lv2"
-version: "0.5.2"
-size: "105KB"
+version: "0.6.6"
+size: "115KB"
 description: |
-  Touchscreen UI widget for the original Ultramaster KR-106 LV2 synthesizer on Zynthian Tomita.
+  Custom touchscreen UI for the original Ultramaster KR-106 LV2 synthesizer on Zynthian Tomita.
 
-  Four pages (SYNTH, ENV, PLAY, SET), responsive header, touch controls,
-  direct arrow-key navigation without ALT, and access to native controls / MIDI Learn.
-  Requires the original KR-106 LV2 plugin (https://kayrock.org/kr106).
-  Installs only a Python/Tk widget in lv2-widgets; no DSP or synth binaries.
+  Four pages (SYNTH, ENV, PLAY, SET), with grouped parameters and touch controls.
+  ZYNPRESS navigation: single press changes groups within the current page;
+  double press or bold press changes pages.
+  OVERSAMP supports 2x and 4x. OSC MODEL and NAV MODE controls are hidden.
+  Supports native Zynthian controls and MIDI Learn.
+  Requires the original KR-106 LV2 plugin.
+  Installs only the GUI widget; no DSP or synth binaries.
+

@@ -8,10 +8,10 @@ BUNDLE="kr106_gui-zyngui.lv2"
 DEST_ROOT="/zynthian/zynthian-plugins/lv2-widgets"
 STAMP="/zynthian/config/lv2.stamp"
 TARGET="$DEST_ROOT/$BUNDLE"
-RELEASE="ultramaster-kr106-ui-v0.5.2"
-ASSET="Ultramaster_KR106_UI_v0.5.2_Widget_Tomita.zip"
+RELEASE="ultramaster-kr106-ui-v0.6.6"
+ASSET="Ultramaster_KR106_UI_v0.6.6_Webconf_2x_4x.zip"
 DOWNLOAD_URL="https://github.com/Nicolaz71/zynthian-widgets/releases/download/$RELEASE/$ASSET"
-EXPECTED_SHA256="11f8185f8e1b592d7a0a21f5deb3452a9e05d0daeccc2aacc66f395c5e9ca064"
+EXPECTED_SHA256="abbe5bf59b6723e736c41a5052caab9e38acf180f1f72ab06bd74ec6ab7d69ab" 
 ORIGINAL_URI="https://kayrock.org/kr106"
 
 is_our_widget() {
