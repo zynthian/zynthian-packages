@@ -4,7 +4,7 @@ source "$ZYNTHIAN_DIR/zynthian-packages/zynpackage_lib.sh"
 
 PACKAGE_TYPE="lv2_plugin"
 GITHUB="dmtry3/zynthian-eka"
-VERSION="0.1.3"
+VERSION="0.1.4"
 SYMBOL="eka-weave4"
 PLUGIN_URI="http://dmtry3.github.io/zynthian-eka/weave4"
 
