@@ -4,7 +4,7 @@ author: "Nicolaz71"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/Nicolaz71/zynthian-widgets"
 content: "zynthian-plugins/lv2-widgets/kr106_gui-zyngui.lv2"
-version: "0.6.6"
+version: "0.6.9.1"
 size: "115KB"
 description: |
   Custom touchscreen UI for the original Ultramaster KR-106 LV2 synthesizer on Zynthian Tomita.
@@ -12,8 +12,10 @@ description: |
   Four pages (SYNTH, ENV, PLAY, SET), with grouped parameters and touch controls.
   ZYNPRESS navigation: single press changes groups within the current page;
   double press or bold press changes pages.
-  OVERSAMP supports 2x and 4x. OSC MODEL and NAV MODE controls are hidden.
-  Supports native Zynthian controls and MIDI Learn.
+  MIDI LEARN CHAIN and LEARN GLOBAL with green CC assignment indicators.
+  MIDI UNLEARN for individual parameters and UNLEARN ALL with confirmation.
+  PORTAMENTO encoder order: RATE, OFFSET, MODE.
+  OVERSAMP supports 2x and 4x.
   Requires the original KR-106 LV2 plugin.
   Installs only the GUI widget; no DSP or synth binaries.
 
