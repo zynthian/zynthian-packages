@@ -10,9 +10,11 @@ description: "Piano resonance for sampled piano
 
 <b>zPianoRes</b> is an audio plugin that adds damper resonance to sampled pianos. It is designed to enhance the realism of sampled pianos by simulating the sympathetic vibrations that occur when the sustain (damper) pedal is pressed.
 
-Load the zPianoRes plugin on its own Audio+MIDI chain. Go to the plugin settings, click on Impulse Response, and select the zPianoRes.flac file. Load the piano (ideally, Zynthian Salamander Grand, but any piano should be OK) on another chain, and in the Mixer for that chain, set the audio output to the zPianoRes chain. Disable the chain's output going to the mixer.
+- Load the zPianoRes plugin on its own Audio+MIDI chain.<br/>
+- Go to the plugin settings, click on Impulse Response, and select IRs>PianoRes.flac<br/>
+- Load the piano (ideally, Zynthian Salamander Grand, but any piano should be OK) on another chain, using the same MIDI channel.<br/>
+- From Chain Manager, in the Audio Output box for the piano chain, under CHAINS:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; - Set the audio output to the zPianoRes chain (e.g., Audio Input 1,2).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; - Disable Main mixbus.<br/>
 
-Image credit:
-  Author: David Maiolo
-  Source: https://commons.wikimedia.org/wiki/File:Steinway_Grand_Piano_Iron_Plates_and_Strings.jpg
-  License: CC BY-SA: https://creativecommons.org/licenses/by-sa/3.0/deed.en"
+Image: https://commons.wikimedia.org/wiki/File:Steinway_Grand_Piano_Iron_Plates_and_Strings.jpg"

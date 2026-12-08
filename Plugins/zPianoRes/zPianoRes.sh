@@ -16,6 +16,16 @@ GITHUB="jlearman/zPianoRes"
 # Release tag (vX.Y.Z), or empty: no release yet, install the latest build of the default branch
 VERSION="v0.0.3"
 SYMBOL="zPianoRes"
-PLUGIN_URI="http://jlearman.org/oss/lv2/@LV2NAME@#CfgStereo"
+PLUGIN_URI="http://jlearman.org/oss/lv2/zPianoRes#CfgStereo"
 
+set -e
 zynpackage_main "$@"
+case "$1" in
+	"install" )
+		mkdir -p /zynthian/zynthian-data/IRs/
+		ln -s /zynthian/zynthian-plugins/lv2/zPianoRes.lv2/ir/PianoRes.flac /zynthian/zynthian-data/IRs/
+		;;
+	"uninstall" )
+		rm -rf /zynthian/zynthian-data/IRs/PianoRes.flac
+		;;
+esac
