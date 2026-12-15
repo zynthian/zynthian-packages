@@ -1,10 +1,10 @@
 title: "Eka Q-4"
-version: "0.1.3"
+version: "0.1.11"
 icon: "Art/eka_q4.png"
 author: "dmtry3"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
-size: "131 KB"
+size: "134 KB"
 content: "zynthian-plugins/lv2/eka-q4.lv2"
 description: "4-band live parametric equalizer.<br/>
 
