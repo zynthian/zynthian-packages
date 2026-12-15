@@ -1,10 +1,10 @@
 title: "Eka Prism"
-version: "0.1.3"
+version: "0.1.11"
 icon: "Art/eka_prism.png"
 author: "dmtry3"
 license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
-size: "182 KB"
+size: "184 KB"
 content: "zynthian-plugins/lv2/eka-prism.lv2"
 description: "Dual-chain morphing &amp; modulated multi-model filter.<br/>
 
