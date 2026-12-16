@@ -5,8 +5,9 @@ license: "CC0"
 source_url: "https://github.com/jlearman/zynthian-osiris-piano.git"
 size: "25MB"
 content: "soundfonts/sfz/Pianos/Osiris Piano"
-description: "A soft warm grand piano. A unique quiet piano based in a worn Yamaha C2 grand recorded at half-
-stick with the soft pedal down and very low dynamics.
+description: |
+  A soft warm grand piano.
 
-This version removes several features of the <a href='https://github.com/sfzinstruments/Osiris_Piano'>original Osiris piano</a> 
-to achieve a smaller footprint, best suited for zynthian usage."
+  A unique quiet piano based in a worn Yamaha C2 grand recorded at half-stick with the soft pedal down and very low dynamics.
+
+  This version removes several features of the [original Osiris piano](https://github.com/sfzinstruments/Osiris_Piano) to achieve a smaller footprint, best suited for zynthian usage.

@@ -5,30 +5,34 @@ license: "CC0"
 source_url: "https://github.com/jlearman/zynthian-meatbass"
 size: "15MB"
 content: "soundfonts/sfz/Bass (sfz)"
-description: "Karoryfer Meatbass for Zynthian. This an upright bass plucked (pizzicato), intended to be suitable for jazz/blues/bluegrass on Zynthian. It is a reduced version of Karoryfer Meatbass, which is freely available at <a href='https://shop.karoryfer.com/pages/free-samples'>Karoryfer</a>.
+description: |
+  Karoryfer Meatbass, a plucked upright bass, reduced for Zynthian.
 
-This version was reduced from the original by Jeff Learman.
+  This is an upright bass plucked (pizzicato), intended to be suitable for jazz/blues/bluegrass on Zynthian. It is a reduced version of Karoryfer Meatbass, which is freely available at [Karoryfer](https://shop.karoryfer.com/pages/free-samples).
 
-Notes above SPN C5 (an octave above Middle C) are common percussive noises made on the bass, such as slaps.
+  This version was reduced from the original by Jeff Learman.
 
-<b>Controls</b><br/>
-- cc7 - Master Vol
-- cc10 - Master Pan
-- cc100 - Attack
-- cc101 - Hold
-- cc102 - Decay
-- cc103 - Sustain
-- cc104 - Release
-- cc111 - Vibrato Depth
-- cc112 - Vibrato Speed
-- cc115 - Vibrato Delay
-- cc116 - Vibrato Fadev
-- cc117 - Humanize Rate
-- cc118 - Uneven Pitch
-- cc119 - Unsteady Vibrato
+  Notes above SPN C5 (an octave above Middle C) are common percussive noises made on the bass, such as slaps.
 
-<b>From original README for Karoryfer Meatbass</b><br/>
-Meatbass is a sample library for Plogue Sforzando version 1.845 or newer. It contains samples of a 1958 Otto Rubner double bass played and mapped by Drogomir Smolken, recorded by Ludwik Zamenhof.
-Fifths tuning (CGDA), Thomastik-Infeld Spirocore strings. F.G. Pfretzschner bow, Pops' rosin.
+  **Controls**
 
-Plucked notes with four velocity layers and four round robins, and percussive noises with round robins, above the notes"
+  - CC7: Master Vol
+  - CC10: Master Pan
+  - CC100: Attack
+  - CC101: Hold
+  - CC102: Decay
+  - CC103: Sustain
+  - CC104: Release
+  - CC111: Vibrato Depth
+  - CC112: Vibrato Speed
+  - CC115: Vibrato Delay
+  - CC116: Vibrato Fade
+  - CC117: Humanize Rate
+  - CC118: Uneven Pitch
+  - CC119: Unsteady Vibrato
+
+  **From original README for Karoryfer Meatbass**
+
+  Meatbass is a sample library for Plogue Sforzando version 1.845 or newer. It contains samples of a 1958 Otto Rubner double bass played and mapped by Drogomir Smolken, recorded by Ludwik Zamenhof. Fifths tuning (CGDA), Thomastik-Infeld Spirocore strings. F.G. Pfretzschner bow, Pops' rosin.
+
+  Plucked notes with four velocity layers and four round robins, and percussive noises with round robins, above the notes.

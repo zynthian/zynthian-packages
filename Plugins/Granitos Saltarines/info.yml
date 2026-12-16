@@ -6,7 +6,7 @@ license: "GPL-3.0-or-later"
 source_url: "https://github.com/jofemodo/granitos_saltarines.git"
 size: "284 KB"
 content: "zynthian-plugins/lv2/granitos_saltarines.lv2"
-description: "A granular delay whose grains hop around the buffer like bouncing balls.<br/>
+description: |
+  A granular delay whose grains hop around the buffer like bouncing balls.
 
-The input is recorded into a 3 s buffer, and the sound comes back as many short grains read from it. A bouncing ball makes the grains hop between positions in the buffer, which gives the plugin its character.
-"
+  The input is recorded into a 3 s buffer, and the sound comes back as many short grains read from it. A bouncing ball makes the grains hop between positions in the buffer, which gives the plugin its character.

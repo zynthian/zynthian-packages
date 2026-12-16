@@ -6,7 +6,7 @@ license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
 size: "250 KB"
 content: "zynthian-plugins/lv2/eka-roll.lv2"
-description: "MIDI looper.<br/>
+description: |
+  MIDI looper.
 
-Records and overdubs notes and controller moves in layers, locked to the Zynthian transport; quantize, transpose per layer, 16 slots on disk, export to a MIDI file and to a Zynthian sequencer pattern.
-"
+  Records and overdubs notes and controller moves in layers, locked to the Zynthian transport; quantize, transpose per layer, 16 slots on disk, export to a MIDI file and to a Zynthian sequencer pattern.

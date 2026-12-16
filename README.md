@@ -58,11 +58,11 @@ license: "CC BY 4.0"
 source_url: "https://github.com/jlearman/stevie-clavinet"
 size: "80MB"
 content: "sfz/Pianos/Stevie Clavinet"
-description: "Short description, shown in the package list.
-
-Extended description, shown in the package details. Simple HTML markup is allowed.
-
-Each blank line starts a new paragraph."
+description: |
+  Short description, shown in the package list.
+  Extended description, shown in the package details. **Basic Markdown** is supported.
+  - Lines starting with "- " are list items.
+  - Each other line is a paragraph.
 ```
 
 | Field | Required | Meaning |
@@ -79,6 +79,20 @@ Each blank line starts a new paragraph."
 | `restart_ui` | no | `True`: the zynthian UI is restarted after installing or removing the package (default `False`) |
 
 Quote `version` (`"4.0"`, not `4.0`): unquoted, YAML reads it as a number.
+
+### Description format
+
+The first line of `description` is the short description and the rest is the extended one. Webconf and the
+catalog page render both with the same basic Markdown rules:
+
++ Each line is a paragraph. Lines starting with `- ` or `* ` are list items. There is no nesting.
++ Inline: `**bold**`, `*italic*`, `` `code` `` and `[text](https://...)`.
++ HTML is still allowed and passed through as is. A line that starts with a block tag (`<p>`, `<ul>`, `<li>`,
+  `<div>`, ...) isn't wrapped in a paragraph, so don't put a block tag in the middle of a Markdown line.
+
+Write it as a YAML block (`description: |`), so every line of the file is a line of the description. In a quoted
+string (`"..."`), YAML joins single line breaks with a space, so separate paragraphs and list items with blank
+lines there.
 
 ## How webconf handles a package
 

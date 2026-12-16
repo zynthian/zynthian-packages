@@ -57,7 +57,7 @@ update_from_sources.sh   maintainer tool that copies packages from ../zynthian-p
 
 Fields: `title`, `version` (optional), `icon` (a file in `Art/`), `author`, `license`, `source_url`, `size`
 (**installed** size), `content` (install path relative to the category's usual location), `description` (first
-line short, rest extended; HTML allowed), `restart_ui` (optional bool). Plugins and Widgets: the icon is a
+line short, rest extended; basic Markdown, see "Description format" in `README.md`), `restart_ui` (optional bool). Plugins and Widgets: the icon is a
 screenshot of the widget, and the license defaults to `GPL-3.0-or-later`.
 
 ## Plugins and Widgets

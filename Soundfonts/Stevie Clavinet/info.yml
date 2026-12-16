@@ -6,6 +6,7 @@ license: "Unknown"
 source_url: "https://github.com/jlearman/stevie-clavinet.git"
 size: "60MB"
 content: "soundfonts/sfz/Pianos (sfz)"
-description: "Anonymously sourced clavinet from musical-artifacts.com, edited by Jeff Learman.
+description: |
+  Anonymously sourced clavinet from [musical-artifacts.com](https://musical-artifacts.com), edited by Jeff Learman.
 
-Image: CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=1451440"
+  Image: CC BY-SA 3.0, [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=1451440)

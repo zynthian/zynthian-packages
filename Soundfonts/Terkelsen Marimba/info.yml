@@ -5,12 +5,9 @@ license: "Unknown"
 source_url: "https://github.com/sfzinstruments/Terkelsen.Marimba.git"
 size: "44MB"
 content: "soundfonts/sfz/Percussion (sfz)"
-description: "Terkelsen's Marimba.
+description: |
+  A great multisampled/multivelocity marimba.
 
-A great multisampled/multivelocity marimba.
+  Contributed by Lars Terkelsen. Converted from the original GigaSampler version by S. Christian Collins ([www.schristiancollins.com](https://www.schristiancollins.com)).
 
-Contributed by: Lars Terkelsen
-
-Converted from the original GigaSampler version by S. Christian Collins www.schristiancollins.com
-
-Photo by Marimbaone - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=16054947"
+  Photo by Marimbaone - Own work, CC BY-SA 3.0, [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=16054947)

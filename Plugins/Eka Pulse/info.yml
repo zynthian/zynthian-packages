@@ -6,7 +6,7 @@ license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
 size: "403 KB"
 content: "zynthian-plugins/lv2/eka-pulse.lv2"
-description: "Rhythmic multi-effect shaper.<br/>
+description: |
+  Rhythmic multi-effect shaper.
 
-Four polyrhythmic shaper slots (<code>TIME</code>, <code>DRIVE &amp; CRUSH</code>, <code>FILTER</code>, <code>GATE &amp; SPACE</code>) with independent <code>1..16</code> step lengths, Linkwitz-Riley <code>Low Split</code> crossover with <code>Low Duck</code>, Audio/MIDI triggers, <code>Env → Depth</code>, a live <code>Perform</code> tab (3×3 momentary pads + XY pad + four scenes A–D) and 24 factory presets.
-"
+  Four polyrhythmic shaper slots (`TIME`, `DRIVE & CRUSH`, `FILTER`, `GATE & SPACE`) with independent `1..16` step lengths, Linkwitz-Riley `Low Split` crossover with `Low Duck`, Audio/MIDI triggers, `Env → Depth`, a live `Perform` tab (3×3 momentary pads + XY pad + four scenes A–D) and 24 factory presets.

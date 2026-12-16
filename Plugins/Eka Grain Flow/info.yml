@@ -6,7 +6,7 @@ license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
 size: "464 KB"
 content: "zynthian-plugins/lv2/eka-grainflow.lv2"
-description: "Live granular effect.<br/>
+description: |
+  Live granular effect.
 
-Three streams turn live audio into evolving clouds: partial or full Freeze, source scanning, wide stereo grains, quantized pitch, two tempo-aware LFOs and an input envelope on a modulation grid. 25 factory presets.
-"
+  Three streams turn live audio into evolving clouds: partial or full Freeze, source scanning, wide stereo grains, quantized pitch, two tempo-aware LFOs and an input envelope on a modulation grid. 25 factory presets.

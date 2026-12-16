@@ -5,13 +5,17 @@ license: "CC0"
 source_url: "https://github.com/zynthian/TR808-fischer"
 size: "12MB"
 content: "sfz/Drum Machines/TR808-fischer"
-description: "Sample-based Roland TR-808 drum machine emulation with all the sound controllers from the original device plus individual pan control for each sound. It uses the Fischer's sampleset, composed of 116 high quality samples recorded directly from the original device at different control positions.
+description: |
+  Sample-based Roland TR-808 drum machine emulation.
 
-<b>TR808.sfz</b>
+  It has all the sound controllers from the original device plus individual pan control for each sound.
 
-The original sound without blend. Only 5 control positions for the controllers, but you get the purest TR808 sound.
+  It uses the Fischer's sampleset, composed of 116 high quality samples recorded directly from the original device at different control positions.
 
-<b>TR808_xfades.sfz</b>
+  **TR808.sfz**
 
-It blends 2 samples to simulate intermediate controller values. Not the purest sound, but increased control possibilities.
-"
+  The original sound without blend. Only 5 control positions for the controllers, but you get the purest TR808 sound.
+
+  **TR808_xfades.sfz**
+
+  It blends 2 samples to simulate intermediate controller values. Not the purest sound, but increased control possibilities.

@@ -6,7 +6,7 @@ license: "GPL-3.0-or-later"
 source_url: "https://github.com/dmtry3/zynthian-eka.git"
 size: "134 KB"
 content: "zynthian-plugins/lv2/eka-q4.lv2"
-description: "4-band live parametric equalizer.<br/>
+description: |
+  4-band live parametric equalizer.
 
-Four 64-bit parametric bands (<code>Shelf</code>, <code>Bell</code>, <code>Pultec</code>, <code>Notch</code>, <code>Air</code>, <code>Off</code>), Butterworth <code>HPF</code>/<code>LPF</code> (<code>12</code>/<code>24 dB/oct</code>), <code>1 kHz</code> <code>Tilt</code>, global <code>Scale</code>, per-band <code>Solo</code> audition, perceptual <code>AutoGain</code>, click-free <code>Bypass</code>, a zero-latency 24-band live spectrum analyzer behind an interactive touch EQ graph, and 10 factory presets.
-"
+  Four 64-bit parametric bands (`Shelf`, `Bell`, `Pultec`, `Notch`, `Air`, `Off`), Butterworth `HPF`/`LPF` (`12`/`24 dB/oct`), `1 kHz` `Tilt`, global `Scale`, per-band `Solo` audition, perceptual `AutoGain`, click-free `Bypass`, a zero-latency 24-band live spectrum analyzer behind an interactive touch EQ graph, and 10 factory presets.

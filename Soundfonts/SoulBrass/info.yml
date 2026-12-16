@@ -5,22 +5,21 @@ license: "CC0"
 source_url: "https://github.com/jlearman/zynthian-soul-brass.git"
 size: "1KB"
 content: "sfz/Brass/SoulBrass"
-description: "Soul Band Brass Section for live keyboard use.<b> REQUIRES VSCO2!</b>
+description: |
+  Soul Band Brass Section for live keyboard use. Requires VSCO2!
 
-Each note plays up to four instruments:
+  Each note plays up to four instruments:
 
-- trombone<br/>
-- tenor sax<br/>
-- alto sax<br/>
-- trumpet<br/>
+  - Trombone
+  - Tenor sax
+  - Alto sax
+  - Trumpet
 
-Each instrument has volume and octave shift CC control.
-By default, all instruments play at the same volume,
-with no octave shift.
+  Each instrument has volume and octave shift CC control. By default, all instruments play at the same volume, with no octave shift.
 
-<b>NOTE! This sfz uses samples from other packages. REQUIRED PACKAGES:</b>
+  **Note:** this SFZ uses samples from other packages. Required packages:
 
-- Zynthian Factory SFZ's<br/>
-- VSCO2<br/>
+  - Zynthian Factory SFZ's
+  - VSCO2
 
-Image by Shein from Jersey City, USA - Earth, Wind, and Fire, CC BY 2.0, https://commons.wikimedia.org/w/index.php?curid=5194719"
+  Image by Shein from Jersey City, USA - Earth, Wind, and Fire, CC BY 2.0, [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=5194719)

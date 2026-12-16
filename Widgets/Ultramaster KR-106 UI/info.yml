@@ -9,13 +9,11 @@ size: "115KB"
 description: |
   Custom touchscreen UI for the original Ultramaster KR-106 LV2 synthesizer on Zynthian Tomita.
 
-  Four pages (SYNTH, ENV, PLAY, SET), with grouped parameters and touch controls.
-  ZYNPRESS navigation: single press changes groups within the current page;
-  double press or bold press changes pages.
-  MIDI LEARN CHAIN and LEARN GLOBAL with green CC assignment indicators.
-  MIDI UNLEARN for individual parameters and UNLEARN ALL with confirmation.
-  PORTAMENTO encoder order: RATE, OFFSET, MODE.
-  OVERSAMP supports 2x and 4x.
-  Requires the original KR-106 LV2 plugin.
-  Installs only the GUI widget; no DSP or synth binaries.
+  - Four pages (SYNTH, ENV, PLAY, SET), with grouped parameters and touch controls.
+  - ZYNPRESS navigation: single press changes groups within the current page; double press or bold press changes pages.
+  - MIDI LEARN CHAIN and LEARN GLOBAL with green CC assignment indicators.
+  - MIDI UNLEARN for individual parameters and UNLEARN ALL with confirmation.
+  - PORTAMENTO encoder order: RATE, OFFSET, MODE.
+  - OVERSAMP supports 2x and 4x.
 
+  Requires the original KR-106 LV2 plugin. Installs only the GUI widget; no DSP or synth binaries.

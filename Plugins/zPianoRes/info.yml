@@ -6,15 +6,16 @@ license: "GPLv2"
 source_url: "https://github.com/jlearman/zPianoRes"
 size: "324 KB"
 content: "zynthian-plugins/lv2/zPianoRes.lv2"
-description: "Piano resonance for sampled piano
+description: |
+  Piano resonance for sampled pianos.
 
-<b>zPianoRes</b> is an audio plugin that adds damper resonance to sampled pianos. It is designed to enhance the realism of sampled pianos by simulating the sympathetic vibrations that occur when the sustain (damper) pedal is pressed.
+  **zPianoRes** is an audio plugin that adds damper resonance to sampled pianos. It is designed to enhance the realism of sampled pianos by simulating the sympathetic vibrations that occur when the sustain (damper) pedal is pressed.
 
-- Load the zPianoRes plugin on its own Audio+MIDI chain.<br/>
-- Go to the plugin settings, click on Impulse Response, and select IRs>PianoRes.flac<br/>
-- Load the piano (ideally, Zynthian Salamander Grand, but any piano should be OK) on another chain, using the same MIDI channel.<br/>
-- From Chain Manager, in the Audio Output box for the piano chain, under CHAINS:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp; - Set the audio output to the zPianoRes chain (e.g., Audio Input 1,2).<br/>
-&nbsp;&nbsp;&nbsp;&nbsp; - Disable Main mixbus.<br/>
+  **Usage**
 
-Image: https://commons.wikimedia.org/wiki/File:Steinway_Grand_Piano_Iron_Plates_and_Strings.jpg"
+  - Load the zPianoRes plugin on its own Audio+MIDI chain.
+  - Go to the plugin settings, click on Impulse Response, and select `IRs/PianoRes.flac`.
+  - Load the piano (ideally, Zynthian Salamander Grand, but any piano should be OK) on another chain, using the same MIDI channel.
+  - From Chain Manager, in the Audio Output box for the piano chain, under CHAINS, set the audio output to the zPianoRes chain (e.g., Audio Input 1,2) and disable Main mixbus.
+
+  Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steinway_Grand_Piano_Iron_Plates_and_Strings.jpg)
