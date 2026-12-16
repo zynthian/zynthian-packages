@@ -1,0 +1,19 @@
+name: Check packages
+on:
+  pull_request:
+    paths:
+      - "**/info.yml"
+      - ".github/scripts/check_info.py"
+  workflow_dispatch:
+
+jobs:
+  check-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check info.yml files
+        run: |
+          pip install --quiet pyyaml
+          python3 .github/scripts/check_info.py
