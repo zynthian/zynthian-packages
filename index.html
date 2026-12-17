@@ -10,16 +10,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <style>
         body { background-color: #f8f9fa; font-family: sans-serif; }
-        .card-body { padding-left: 0; padding-right: 0; }
-        .package-card { height: 100%; transition: transform 0.2s, box-shadow 0.2s; border: none; border-radius: 10px; overflow: hidden; }
-        .package-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
-        .card-img-container { height: 280px; background-color: #eaeaea; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .card-img-container img { width: 100%; height: 100%; object-fit: cover; }
-        .badge-category { position: absolute; top: 10px; right: 10px; font-size: 0.75rem; z-index: 10; }
-        .description-text { overflow-y: auto; font-size: 0.8rem; color: #555; height: 8rem; }
-        .description-text p, .description-text ul { margin-bottom: 0.4rem; }
-        .description-text ul { padding-left: 1.2rem; }
-        .meta-spec { font-size: 0.8rem; font-weight: 600; color: #6c757d; }
         .bg-black {
             background-color: #0f1115 !important; /* Premium slate-black color matching synth panels */
         }
@@ -40,6 +30,67 @@
             color: #B65151;
             text-decoration: none;
         }
+
+        /* Toolbar: category flag buttons + search box (same layout as webconf's package manager) */
+        .packs-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8em; margin-bottom: 1.5em; }
+        #categoryFilters .btn { box-shadow: none; }
+        #categoryFilters .btn:focus-visible { box-shadow: 0 0 0 0.2em rgba(33, 37, 41, 0.35); }
+        #categoryFilters .count { opacity: 0.6; font-size: 0.9em; }
+        .packs-search { flex: 0 1 22em; }
+
+        /* Responsive grid of package cards */
+        .packs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18em, 1fr)); gap: 1.2em; }
+        .package { position: relative; display: flex; flex-direction: column; background-color: #f0f0f0; border: solid 1px #d0d0d0;
+            border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.2s; }
+        .package:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+        .package .image { height: 12em; overflow: hidden; background-color: #e0e0e0; display: flex; align-items: center;
+            justify-content: center; color: #909090; font-weight: bold; text-transform: uppercase; }
+        .package .image img { width: 100%; height: 100%; object-fit: cover; }
+        .package .badge-category { position: absolute; top: 0.6em; right: 0.6em; font-size: 0.75em; padding: 0.3em 0.6em;
+            border-radius: 3px; color: #ffffff; background-color: rgba(0,0,0,0.75); }
+        .package .body { padding: 0.8em 1em 1em 1em; display: flex; flex-direction: column; flex: 1; }
+        .package h3 { font-size: 1.25em; font-weight: bold; margin: 0 0 0.2em 0; }
+        .package h3, .package .image { cursor: pointer; }
+        .package .author, #packModal .author { font-size: 0.9em; color: #707070; margin-bottom: 0.6em; }
+        .package .author a, #packModal .author a { color: #20A020; }
+        .package .description { font-size: 0.9em; margin-bottom: 0.8em; }
+        .package .meta { margin-top: auto; }
+        .package .actions { display: flex; gap: 0.5em; margin-top: 0.8em; }
+        .package .actions .btn { flex: 1; }
+
+        /* Description text, in the cards and in the details popup: one text colour, only links stand out */
+        .pack-description { color: #505050; }
+        .pack-description p { margin: 0.2em 0 0.4em 0; line-height: 1.35em; }
+        .pack-description ul { padding-left: 1.5em; margin: 0.2em 0 0.6em 0; }
+        .pack-description li { line-height: 1.3em; padding: 0.15em 0; }
+        .pack-description code, .pack-description strong, .pack-description b, .pack-description em, .pack-description i { color: inherit; }
+        .pack-description code { padding: 0; font-size: 0.95em; background: none; }
+
+        .pack-meta { padding-top: 0.6em; border-top: solid 1px #d0d0d0; font-size: 0.85em; color: #606060; display: grid;
+            grid-template-columns: auto 1fr; column-gap: 0.6em; row-gap: 0.1em; }
+        .pack-meta b { color: #404040; }
+        .pack-meta b.version { margin-left: 1.5em; margin-right: 0.6em; }
+        .pack-meta span { overflow-wrap: anywhere; }
+
+        /* Details popup */
+        #packModal .modal-title { font-size: 1.5em; font-weight: bold; }
+        #packModal .author { margin: 0.3em 0 0 0; }
+        #packModal .pack-top { display: flex; flex-wrap: wrap; gap: 1.2em; margin-bottom: 1em; }
+        #packModal .pack-top img { flex: 0 0 40%; width: 40%; min-width: 16em; max-width: 100%; max-height: 20em;
+            object-fit: contain; border-radius: 4px; background-color: #e0e0e0; }
+        #packModal .pack-top .pack-meta { flex: 1 1 14em; align-self: start; font-size: 0.95em; border-top: none; padding-top: 0; }
+        #packModal .modal-body > .pack-description { padding: 0.6em 0.8em; background-color: #f4f4f4; border-radius: 4px; }
+
+        /* Only one scroll bar. Big windows: the popup fits the window and only the description scrolls.
+           Small or short windows (phones): the description isn't limited and the whole popup scrolls. */
+        @media (min-width: 768px) and (min-height: 600px) {
+            #packModal .modal-content { max-height: calc(100vh - 3.5rem); }
+            #packModal .modal-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+            #packModal .pack-top { flex: 0 0 auto; }
+            #packModal .modal-body > .pack-description { flex: 1 1 auto; min-height: 4em; overflow-y: auto; }
+        }
+
+        .packs-empty { text-align: center; color: #808080; padding: 3em 0; }
     </style>
     
 </head>
@@ -90,24 +141,46 @@
         <p class="text-muted">Browse, search, and discover official instrument packages and sound expansions</p>
     </header>
 
-    <!-- Filters and Search Toolbar Controls -->
-    <div class="row g-3 mb-4 justify-content-between align-items-center">
-        <div class="col-md-6">
-            <!-- Category buttons are generated from the categories found in packages.json -->
-            <div class="btn-group flex-wrap" role="group" id="categoryFilters">
-                <button type="button" class="btn btn-outline-dark active" data-filter="all">All Packages</button>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <input type="text" id="searchBar" class="form-control" placeholder="Search by title, author, or keywords...">
+    <!-- Category flag buttons + search box -->
+    <div class="packs-toolbar">
+        <!-- Category buttons are generated from the categories found in packages.json -->
+        <div class="btn-group flex-wrap" role="group" id="categoryFilters"></div>
+        <div class="packs-search">
+            <input type="search" id="searchBar" class="form-control" placeholder="Search by title, author or description..." autocomplete="off">
         </div>
     </div>
 
-    <!-- The Target Render Layout Element Grid -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="packageGrid">
-        <div class="col-12 text-center my-5 w-100" id="loadingState">
+    <div class="packs-grid" id="packageGrid">
+        <div class="text-center my-5" style="grid-column: 1 / -1;" id="loadingState">
             <div class="spinner-border text-dark" role="status"></div>
-            <p class="mt-2 text-muted">Reading package array configuration mapping index...</p>
+            <p class="mt-2 text-muted">Loading the package catalog...</p>
+        </div>
+    </div>
+    <div class="packs-empty d-none" id="packsEmpty">No packages match the selected category and search.</div>
+</div>
+
+<!-- Package details popup, filled by showDetails() -->
+<div class="modal fade" id="packModal" tabindex="-1" aria-labelledby="packModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header align-items-start">
+                <div>
+                    <h4 class="modal-title" id="packModalTitle"></h4>
+                    <div class="author"></div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="pack-top">
+                    <img src="" alt="">
+                    <div class="pack-meta"></div>
+                </div>
+                <div class="pack-description"></div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-dark" id="packModalSource" target="_blank">View Source Project</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
         </div>
     </div>
 </div>
@@ -158,22 +231,50 @@
         return html;
     }
 
+    function escapeHTML(text) {
+        return String(text ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+    }
+
+    // The description's first line is the short summary shown in the card. The rest is shown in the popup.
+    function splitDescription(description) {
+        const [first, ...rest] = (description || 'No description provided.').split('\n');
+        return { summary: renderInlineMarkdown(first), extended: renderMarkdown(rest.join('\n')) };
+    }
+
+    function imageURL(pkg) {
+        if (!pkg.icon || !pkg.category || !pkg.id) return '';
+        // Encode each path segment: package folders may contain spaces (e.g. "Granitos Saltarines")
+        return [pkg.category, pkg.id, ...pkg.icon.split('/')].map(encodeURIComponent).join('/');
+    }
+
+    function authorHTML(pkg) {
+        const source = pkg.source_url ? ` · <a href="${escapeHTML(pkg.source_url)}" target="_blank">source</a>` : '';
+        return `By ${escapeHTML(pkg.author || 'Unknown Author')}${source}`;
+    }
+
+    function metaHTML(pkg, withContent) {
+        const version = pkg.version ? `<b class="version">Version</b>${escapeHTML(pkg.version)}` : '';
+        return `<b>License</b><span>${escapeHTML(pkg.license || 'N/A')}</span>`
+            + (withContent && pkg.content ? `<b>Content</b><span>${escapeHTML(pkg.content)}</span>` : '')
+            + `<b>Size</b><span>${escapeHTML(pkg.size || 'N/A')}${version}</span>`;
+    }
+
     async function initializeCatalog() {
         try {
-            // Fetch compiled indexes straight out of root folder JSON tracking configuration file
             const response = await fetch('./packages.json');
             if (!response.ok) throw new Error("Could not find or fetch target packages.json file.");
-            
-            // Native JSON parsing—no external parsing library required
             allPackages = await response.json();
+            allPackages.sort((a, b) => (a.category || '').localeCompare(b.category || '')
+                || String(a.title || a.id).toLowerCase().localeCompare(String(b.title || b.id).toLowerCase()));
 
             renderCategoryFilters();
             renderGrid();
             setupEventListeners();
+            selectFilterFromHash();
         } catch (error) {
             console.error(error);
             document.getElementById('packageGrid').innerHTML = `
-                <div class="alert alert-danger w-100 text-center" role="alert">
+                <div class="alert alert-danger text-center" style="grid-column: 1 / -1;" role="alert">
                     <strong>Error:</strong> Unable to process package configurations. Please check if your GitHub Action has compiled packages.json successfully.
                 </div>`;
         }
@@ -184,104 +285,112 @@
         const container = document.getElementById('categoryFilters');
         const categories = [...new Set(allPackages.map(pkg => pkg.category).filter(Boolean))]
             .sort((a, b) => a.localeCompare(b));
-        categories.forEach(category => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'btn btn-outline-dark';
-            btn.dataset.filter = category;
-            btn.textContent = category;
-            container.appendChild(btn);
-        });
+        const button = (filter, label, count) =>
+            `<button type="button" class="btn btn-outline-dark" data-filter="${escapeHTML(filter)}">${escapeHTML(label)}
+                <span class="count">(${count})</span></button>`;
+        container.innerHTML = button('all', 'All Packages', allPackages.length)
+            + categories.map(c => button(c, c, allPackages.filter(pkg => pkg.category === c).length)).join('');
     }
 
     function renderGrid() {
+        // All the cards are created once; filterGrid() shows and hides them
         const gridElement = document.getElementById('packageGrid');
-        gridElement.innerHTML = ''; // Wipe loader or old items
-
-        // Perform composite processing filtration routines
-        const filtered = allPackages.filter(pkg => {
-            const matchesCategory = currentFilter === 'all' || pkg.category === currentFilter;
-            const cleanSearch = searchQuery.toLowerCase();
-            const matchesSearch = !searchQuery || 
-                (pkg.title && pkg.title.toLowerCase().includes(cleanSearch)) ||
-                (pkg.author && pkg.author.toLowerCase().includes(cleanSearch)) ||
-                (pkg.description && pkg.description.toLowerCase().includes(cleanSearch));
-                
-            return matchesCategory && matchesSearch;
-        });
-
-        if (filtered.length === 0) {
-            gridElement.innerHTML = `<div class="text-center text-muted my-5 w-100">No packages match your search selection options.</div>`;
-            return;
-        }
-
-        filtered.forEach(pkg => {
-            // Safe, dynamic URL construction using array splitting to avoid syntax framework text-clipping issues
-            let imgUrl = "";
-            if (pkg.icon && pkg.category && pkg.id) {
-                // Encode each path segment: package folders may contain spaces (e.g. "Granitos Saltarines")
-                imgUrl = [pkg.category, pkg.id, ...pkg.icon.split('/')].map(encodeURIComponent).join('/');
-            }
-            
-            const col = document.createElement('div');
-            col.className = 'col';
-            
-            // Build internal sub-elements safely outside the core template literal
-            let imageHTML = `<div class="text-muted text-uppercase fw-bold">${pkg.category || 'Package'}</div>`;
-            if (imgUrl) {
-                imageHTML = `<img src="${imgUrl}" alt="${pkg.title || 'Preview'}">`;
-            }
-
-            let sourceButtonHTML = "";
-            if (pkg.source_url) {
-                sourceButtonHTML = `<a href="${pkg.source_url}" target="_blank" class="btn btn-sm btn-dark mt-3 w-100">View Source Project</a>`;
-            }
-
-            col.innerHTML = `
-                <div class="card package-card shadow-sm position-relative">
-                    <span class="badge bg-dark badge-category">${pkg.category || 'General'}</span>
-                    <div class="card-img-container">
-                        ${imageHTML}
+        gridElement.innerHTML = '';
+        allPackages.forEach((pkg, index) => {
+            const imgUrl = imageURL(pkg);
+            const card = document.createElement('div');
+            card.className = 'package';
+            card.dataset.index = index;
+            card.innerHTML = `
+                <div class="image" data-details>${imgUrl
+                    ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(pkg.title || 'Preview')}" loading="lazy">`
+                    : escapeHTML(pkg.category || 'Package')}</div>
+                <span class="badge-category">${escapeHTML(pkg.category || 'General')}</span>
+                <div class="body">
+                    <h3 data-details>${escapeHTML(pkg.title || pkg.id || 'Untitled Package')}</h3>
+                    <div class="author">${authorHTML(pkg)}</div>
+                    <div class="description pack-description"><p>${splitDescription(pkg.description).summary}</p></div>
+                    <div class="meta pack-meta">${metaHTML(pkg, false)}</div>
+                    <div class="actions">
+                        <button type="button" class="btn btn-primary" data-details>Details</button>
                     </div>
-                    <div class="card-body d-flex flex-column justify-content-between">
-                        <div>
-                            <h5 class="card-title fw-bold mb-1">${pkg.title || 'Untitled Package'}</h5>
-                            <p class="text-muted small mb-3">By ${pkg.author || 'Unknown Author'}</p>
-                            <div class="card-text description-text mb-4">${renderMarkdown(pkg.description || 'No description provided.')}</div>
-                        </div>
-                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="meta-spec">📦 Size: ${pkg.size || 'N/A'}</span>
-                            <span class="meta-spec">⚖️ License: ${pkg.license || 'N/A'}</span>
-                        </div>
-                        ${sourceButtonHTML}
-                    </div>
-                </div>
-            `;
-            gridElement.appendChild(col);
+                </div>`;
+            gridElement.appendChild(card);
         });
+        filterGrid();
+    }
+
+    function filterGrid() {
+        const query = searchQuery.trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll('#packageGrid .package').forEach(card => {
+            const pkg = allPackages[card.dataset.index];
+            let ok = currentFilter === 'all' || pkg.category === currentFilter;
+            if (ok && query) {
+                ok = [pkg.title, pkg.author, pkg.description].some(text => text && String(text).toLowerCase().includes(query));
+            }
+            card.classList.toggle('d-none', !ok);
+            if (ok) shown++;
+        });
+        document.getElementById('packsEmpty').classList.toggle('d-none', shown > 0);
+    }
+
+    function selectFilter(filter) {
+        // Category names are matched without case, so "#soundfonts" selects "Soundfonts"
+        const buttons = [...document.querySelectorAll('#categoryFilters button')];
+        const target = buttons.find(btn => btn.dataset.filter.toLowerCase() === String(filter || '').toLowerCase())
+            || buttons.find(btn => btn.dataset.filter === 'all');
+        buttons.forEach(btn => btn.classList.toggle('active', btn === target));
+        currentFilter = target.dataset.filter;
+        filterGrid();
+    }
+
+    function selectFilterFromHash() {
+        selectFilter(decodeURIComponent(location.hash.slice(1)));
+    }
+
+    function showDetails(pkg) {
+        const modal = document.getElementById('packModal');
+        const description = splitDescription(pkg.description);
+        modal.querySelector('.modal-title').textContent = pkg.title || pkg.id || 'Untitled Package';
+        modal.querySelector('.author').innerHTML = authorHTML(pkg);
+        const img = modal.querySelector('.pack-top img');
+        const imgUrl = imageURL(pkg);
+        img.src = imgUrl;
+        img.alt = pkg.title || '';
+        img.classList.toggle('d-none', !imgUrl);
+        modal.querySelector('.pack-top .pack-meta').innerHTML = metaHTML(pkg, true);
+        const descElement = modal.querySelector('.modal-body > .pack-description');
+        descElement.innerHTML = `<p>${description.summary}</p>${description.extended}`;
+        descElement.scrollTop = 0;
+        const source = document.getElementById('packModalSource');
+        source.href = pkg.source_url || '#';
+        source.classList.toggle('d-none', !pkg.source_url);
+        bootstrap.Modal.getOrCreateInstance(modal).show();
     }
 
     function setupEventListeners() {
-        // Textual live filter binding pipelines
         document.getElementById('searchBar').addEventListener('input', (e) => {
             searchQuery = e.target.value;
-            renderGrid();
+            filterGrid();
         });
 
-        // Category button filter click groups 
+        // Category buttons: the selected category goes to the URL ("#Soundfonts"), so it can be linked
         document.getElementById('categoryFilters').addEventListener('click', (e) => {
-            if (!e.target.matches('button')) return;
-            
-            // Manage visual toggle selector highlight properties
-            document.querySelectorAll('#categoryFilters button').forEach(btn => btn.classList.remove('active'));
-            e.target.classList.add('active');
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const filter = btn.dataset.filter;
+            history.replaceState(null, '', filter === 'all' ? location.pathname + location.search : '#' + encodeURIComponent(filter));
+            selectFilter(filter);
+        });
+        window.addEventListener('hashchange', selectFilterFromHash);
 
-            currentFilter = e.target.getAttribute('data-filter');
-            renderGrid();
+        document.getElementById('packageGrid').addEventListener('click', (e) => {
+            if (!e.target.closest('[data-details]')) return;
+            showDetails(allPackages[e.target.closest('.package').dataset.index]);
         });
     }
 
-    // Fire operation on document mount tracking loops
     initializeCatalog();
 </script>
 

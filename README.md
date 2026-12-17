@@ -3,7 +3,8 @@
 This repository is the official zynthian package catalog. Each package is a folder with its metadata (`info.yml`),
 its images (`Art/`) and, usually, a script that installs it. The zynthian web configuration tool (Library->Packages) reads this catalog to list, install, update and remove packages.
 
-+ Browse the catalog with [this tool](https://zynthian.github.io/zynthian-packages/).
++ Browse the catalog with [this tool](https://zynthian.github.io/zynthian-packages/). Link a category by adding
+  its name to the URL, e.g. [#soundfonts](https://zynthian.github.io/zynthian-packages/#soundfonts).
 + Contributors add or update packages by sending **pull requests** to this repository.
 + No package data is stored here. The data (sounds, plugins, widgets...) lives elsewhere: a GitHub repository, a
   GitHub release, or any other storage service.
