@@ -1,0 +1,21 @@
+title: "Surge XT UI"
+version: "0.1.0"
+icon: "Art/zui_control_widget_surge_xt.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/surge_xt.zyngui.git"
+size: "104 KB"
+content: "zynthian-plugins/lv2-widgets/surge_xt.zyngui.lv2"
+description: |
+  Touch workstation widget for the Surge XT LV2 synthesizer on Zynthian Tomita.
+
+  Built on Zynthian's `ZynthianTouchWidget` base class with signature Surge XT dark-slate styling, Scene A (orange) / Scene B (blue) switching, 3-state `ECO` / `ECO+` CPU tamer, full Zynthianic navigation, and 8 custom sections plus scene-filtered `More` fallback pages.
+
+  - **Macro**: Macros 1–8, Pitch/Glide/Pitch-Bend, Drift, and VCA controls.
+  - **Osc**: Oscillators 1–3 with interactive oscillator-type selector, live waveform preview, and dynamic parameter labels per algorithm.
+  - **Flt**: Dual filters (F1/F2) with interactive frequency-response curve, filter-type stepper, routing, waveshaper, feedback, and highpass.
+  - **Env / LFO / SLFO**: Amp and Filter ADSR envelopes with shaded curve preview, 6 voice LFOs, and 6 scene LFOs with waveform selectors.
+  - **FX / Mix**: Multi-slot FX rack with dynamic parameter names per effect type, vertical mixer faders, sends, and master levels.
+  - **More**: Scene-filtered 4-encoder fallback pages for all remaining Surge XT parameters without inactive-scene duplicates.
+
+  Requires the Surge XT LV2 plugin (`https://surge-synthesizer.github.io/lv2/surge-xt`). Installs only a Python/Tk widget in `lv2-widgets`; no DSP binaries.
