@@ -33,18 +33,19 @@ install_models() {
     fi
 
     if [ ! -s "$MODELS_DIR/Violin.tflite" ]; then
-        local tmp
-        tmp="$(mktemp -d)"
-        wget -q -O "$tmp/DDSP-VST-Models.zip" "$MODELS_URL"
-        mkdir -p "$tmp/unzipped"
+        _TIMBRA_TMP="$(mktemp -d "$MODELS_DIR/.tmp.XXXXXX")"
+        trap 'rm -rf "$_TIMBRA_TMP"' EXIT
+        wget -q -O "$_TIMBRA_TMP/DDSP-VST-Models.zip" "$MODELS_URL"
+        mkdir -p "$_TIMBRA_TMP/unzipped"
         if command -v unzip >/dev/null 2>&1; then
-            unzip -q "$tmp/DDSP-VST-Models.zip" -d "$tmp/unzipped"
+            unzip -q "$_TIMBRA_TMP/DDSP-VST-Models.zip" -d "$_TIMBRA_TMP/unzipped"
         else
-            bsdtar -xf "$tmp/DDSP-VST-Models.zip" -C "$tmp/unzipped"
+            bsdtar -xf "$_TIMBRA_TMP/DDSP-VST-Models.zip" -C "$_TIMBRA_TMP/unzipped"
         fi
-        find "$tmp/unzipped" -name "*.tflite" ! -path "*/__MACOSX/*" ! -name "._*" -exec cp -f {} "$MODELS_DIR/" \;
+        find "$_TIMBRA_TMP/unzipped" -name "*.tflite" ! -path "*/__MACOSX/*" ! -name "._*" -exec cp -f {} "$MODELS_DIR/" \;
         chmod 644 "$MODELS_DIR"/*.tflite
-        rm -rf "$tmp"
+        rm -rf "$_TIMBRA_TMP"
+        trap - EXIT
     fi
 }
 
