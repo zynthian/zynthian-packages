@@ -1,0 +1,73 @@
+title: "Open Grand"
+version: "latest"
+icon: "Art/open-grand.jpg"
+author: "thales77"
+license: "MIT"
+source_url: "https://github.com/thales77/open-grand-lv2"
+size: "3 MB"
+content: "zynthian-plugins/lv2/Open Grand.lv2"
+description: |
+  A physically modelled concert grand for [Zynthian](https://zynthian.org) and other Linux LV2 hosts.
+
+  This is a port of the *Lune Physical* piano engine from [Open Grand](https://github.com/o-zhu/open_grand) by Oliver Zhu. The sound is computed as you play, from hammers, strings, dampers, sympathetic resonance and a simulated hall. There are no audio samples to load: the whole plugin is about 3 MB.
+
+  It is an independent port, not an official Open Grand release.
+
+  **[▶ Listen to a 20-second demo](https://raw.githubusercontent.com/thales77/open-grand-lv2/main/docs/open-grand-demo.mp3)** (MP3). The piece is *Afterlight*, the example clip from Open Grand, played at Full quality with the room at 60 %.
+
+  **Features**
+
+  - Runs in real time on a Raspberry Pi 5, with NEON code for the string and room models
+  - Three quality levels, to trade CPU for detail
+  - Gradual half-pedalling, late pedal that catches a fading note, sostenuto and una corda
+  - Tone that follows velocity smoothly
+  - An even keyboard, with a control to bring back the original unevenness
+  - Repeated notes that build on the string's earlier vibration
+  - Sympathetic resonance with overtones, and an amount control
+  - Six presets, from a dry close piano to a wide hall
+  - No GUI and no JUCE, so it suits headless hosts. The controls appear as normal LV2 parameters
+
+  **Controls**
+
+  | Control | Range | What it does |
+  |---|---|---|
+  | Output | -36 to +12 dB | Volume, followed by a soft limiter |
+  | Voicing | -1 to 1 | Soft, felt-like hammers to hard, bright ones |
+  | Concert Room | 0 to 100 % | Simulated hall. At 0 it is switched off and uses no CPU |
+  | Stereo Width | 0 to 150 % | Mono to extra wide |
+  | Sustain Depth | 0 to 100 % | How far the dampers are lifted when the pedal is up |
+  | Touch | Balanced, Gentle, Linear, Original | Velocity response |
+  | Quality | Eco, Balanced, Full (default) | Number of string modes, voices and room detail. Full sounds the most natural. Use Balanced if you hear crackles |
+  | A4 Tuning | 415 to 466 Hz | Concert pitch. Applies to notes played after the change |
+  | String Resonance | 0 to 200 % | How strongly undamped strings answer other notes. Not available in Eco |
+  | Key Evenness | 0 to 100 % | Evens out loudness between neighbouring keys. 0 is the piano as fitted |
+
+  **Presets:** Concert Grand, Close Studio, Felt & Wood, Recital Hall, Bright Pop, Wide Nocturne. If you already use a reverb, start with Close Studio, which has no hall.
+
+  **MIDI:** notes 21–108 on any channel, CC64 sustain (continuous), CC66 sostenuto, CC67 una corda, CC120 all sound off, CC121 reset controllers, CC123 all notes off.
+
+  **CPU use**
+
+  Share of the time available per 128-frame block on one Raspberry Pi 5 core at 48 kHz, with the hall on and Zynthian's default `powersave` governor. Averages are from one run. The last column is the slowest single block across several runs, because the clock speed varies.
+
+  | Quality | 8-note chords, average | Pedal down, 12 notes/s at mixed velocities, average | Slowest block seen |
+  |---|---|---|---|
+  | Eco | 7 % | 9 % | 39 % |
+  | Balanced | 13 % | 19 % | 54 % |
+  | Full (default) | 33 % | 42 % | 71 % |
+
+  If other instruments or effects run at the same time and you hear crackles, set Quality to Balanced.
+
+  **Differences from upstream**
+
+  - **Tuning:** the original piano sits near A4 = 442.4 Hz. This port plays at 440 Hz, so it is in tune with other instruments. The stretch tuning between keys is unchanged.
+  - **Velocity:** upstream switches between five separately fitted hammer layers. This port shapes each strike so that its spectrum moves gradually from one layer to the next. At Full quality it also mixes both layers near a changeover. Eco and Balanced do not, so small steps remain there.
+  - **Evenness:** at the same velocity, about 15 pairs of neighbouring keys in the fitted piano differ by more than 3 dB. This port corrects 80 % of each key's deviation by default.
+  - **Pedal:** upstream treats anything above half as fully down, and a damped note cannot be caught again. Here the dampers lift gradually between about CC64 = 32 and 83, and lifting them frees notes that are still sounding.
+  - **Repeated notes:** upstream fades out the old note. Here the last strike keeps ringing, somewhat reduced, under the new one.
+  - **Sympathetic strings:** four partials per string instead of one, and a stronger exchange by default.
+  - **ARM:** upstream's native plugin uses scalar code on ARM. This one uses NEON.
+  - **Compiler:** upstream's native engine builds with Clang and MSVC. This one also builds with GCC.
+  - **Wrapper:** the JUCE plugin and its editor are replaced by a small LV2 wrapper with the same MIDI, pedal and limiter behaviour.
+
+  With these extensions switched off, the engine's output matches upstream's reference solver to within 0.00001 of full scale. The `parity` test checks this.
