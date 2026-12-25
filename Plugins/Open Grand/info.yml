@@ -1,5 +1,5 @@
 title: "Open Grand"
-version: "0.3.1"
+version: "0.4.0"
 icon: "Art/open-grand.jpg"
 author: "thales77"
 license: "MIT AND CC-BY-4.0"
@@ -25,7 +25,8 @@ description: |
   - Repeated notes that build on the string's earlier vibration
   - Sympathetic resonance with overtones, and an amount control
   - Six presets, from a dry close piano to a wide hall
-  - No GUI and no JUCE, so it suits headless hosts. The controls appear as normal LV2 parameters
+  - A touchscreen view for Zynthian, with the strings, keys and pedals moving as you play. It needs Zynthian's development version (`tomita` branch); the stable version shows the normal control pages
+  - No desktop window and no JUCE, so it suits headless hosts. The controls appear as normal LV2 parameters
 
   **Controls**
 
