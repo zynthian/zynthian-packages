@@ -1,0 +1,19 @@
+title: "RipplerX UI"
+version: "0.1.0"
+icon: "Art/zui_control_widget_ripplerx.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/ripplerx.zyngui.git"
+size: "100 KB"
+content: "zynthian-plugins/lv2-widgets/ripplerx.zyngui.lv2"
+description: |
+  Touch physical-modeling synth widget for the RipplerX LV2 plugin on Zynthian Tomita.
+
+  Built on Zynthian's `ZynthianTouchWidget` base class with full Zynthianic navigation (Short/Bold UP/DOWN, ALT+LEFT/RIGHT, Short SELECT + encoder 4), 6 workstation sections (`Mallet`, `Noise`, `Res A`, `Res B`, `Mix`, `Voice`), touch pickers for resonator models and coupling modes, an `ECO` voice-cap toggle, and an automatic `More` fallback screen for all remaining plugin parameters.
+
+  - **Mallet / Noise**: Exciter mallet stiffness, noise filter, and envelope controls.
+  - **Res A / Res B**: Resonator model touch pickers, decay, radius, material, inharmonicity, and ratio shaping.
+  - **Mix / Voice**: Coupling mode, split/serial routing, stereo width, polyphony, and `ECO` CPU tamer pill.
+  - **More**: Automatically deduplicates all remaining RipplerX parameters into 4-encoder fallback pages.
+
+  Requires the RipplerX LV2 plugin (`https://github.com/tiagolr/ripplerx`). Installs only a Python/Tk widget in `lv2-widgets`; no DSP binaries.
