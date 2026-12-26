@@ -1,0 +1,19 @@
+title: "Dragonfly Reverb UI"
+version: "0.1.0"
+icon: "Art/zui_control_widget_dragonfly.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/dragonfly.zyngui.git"
+size: "56 KB"
+content: "zynthian-plugins/lv2-widgets/dragonfly.zyngui.lv2"
+description: |
+  Touch workstation widgets for the full Dragonfly Reverb LV2 bundle (all 4 plugins) on Zynthian Tomita.
+
+  Built on Zynthian's `ZynthianTouchWidget` base class with full Zynthianic navigation (Short/Bold UP/DOWN, ALT+LEFT/RIGHT, Short SELECT + encoder 4), interactive impulse-response, stereo width, spectral EQ, and modulation visualizations, and automatic `More` fallback pages.
+
+  - **Dragonfly Early Reflections** (`urn:dragonfly:early`)
+  - **Dragonfly Hall Reverb** (`https://github.com/michaelwillis/dragonfly-reverb`)
+  - **Dragonfly Plate Reverb** (`urn:dragonfly:plate`)
+  - **Dragonfly Room Reverb** (`urn:dragonfly:room`)
+
+  Installs only Python/Tk widgets in `lv2-widgets`; no DSP binaries.
