@@ -1,0 +1,12 @@
+title: "Noize Mak3r UI"
+version: "0.1.0"
+icon: "Art/zui_control_widget_noize_mak3r.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/noize_mak3r.zyngui.git"
+size: "28 KB"
+content: "zynthian-plugins/lv2-widgets/noize_mak3r.zyngui.lv2"
+description: |
+  Touch workstation widget for Noize Mak3r LV2 plugin on Zynthian Tomita.
+
+  Built on `ZynthianTouchWidget` with full Zynthianic navigation (Short/Bold UP/DOWN, ALT+LEFT/RIGHT, Short SELECT + encoder 4) and automatic `More` fallback pages.
