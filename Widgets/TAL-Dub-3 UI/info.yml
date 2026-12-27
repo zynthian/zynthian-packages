@@ -1,0 +1,12 @@
+title: "TAL-Dub-3 UI"
+version: "0.1.0"
+icon: "Art/zui_control_widget_tal_dub_3.png"
+author: "dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/tal_dub_3.zyngui.git"
+size: "28 KB"
+content: "zynthian-plugins/lv2-widgets/tal_dub_3.zyngui.lv2"
+description: |
+  Touch workstation widget for TAL-Dub-3 LV2 plugin on Zynthian Tomita.
+
+  Built on `ZynthianTouchWidget` with full Zynthianic navigation (Short/Bold UP/DOWN, ALT+LEFT/RIGHT, Short SELECT + encoder 4) and automatic `More` fallback pages.
