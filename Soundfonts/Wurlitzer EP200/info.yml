@@ -1,0 +1,24 @@
+title: "Wurlitzer EP200"
+icon: "Art/Wurlitzer_EP200.jpg"
+author: "Greg Sullivan, SFZ by kinwie"
+license: "CC BY 3.0"
+source_url: "https://github.com/sfzinstruments/GregSullivan.E-Pianos.git"
+size: "3MB"
+content: "soundfonts/sfz/Pianos/Wurlitzer EP200"
+description: |
+  Wurlitzer EP200 electric piano, sampled by Greg Sullivan.
+
+  The Wurlitzer 200 series is an electric piano with steel reeds struck by hammers and picked up electrostatically, with a warm tone that barks when played hard. This set is Greg Sullivan's version 1.1 (May 1999): 42 samples in four dynamics (pp, mp, f, ff) over 20 keys, as 16-bit FLAC. The SFZ stretches them over the keyboard.
+
+  The SFZ was mapped by kinwie, in format v2 with ARIA extensions, with the fixes listed on the author's page. It is part of Greg Sullivan's E-Pianos collection, published with his permission and the request for attribution. Please keep the credit: *Wurlitzer EP200 samples by Greg Sullivan, [sullivang.net](http://www.sullivang.net/), CC BY 3.0*.
+
+  **Controllers**
+
+  - CC7: Volume
+  - CC10: Pan
+  - CC72: Release
+  - CC99: Velocity tracking
+
+  The package installs only the EP200. The Yamaha CP80 and the Hohner Pianet T of the same collection are separate packages.
+
+  Image: Wurlitzer Electronic Piano 200A, Museum of Making Music, by doryfour, CC BY-SA 2.0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wurlitzer_Electronic_Piano_200A,_Museum_of_Making_Music.jpg)

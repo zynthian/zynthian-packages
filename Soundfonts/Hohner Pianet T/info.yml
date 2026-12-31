@@ -1,0 +1,24 @@
+title: "Hohner Pianet T"
+icon: "Art/Hohner_Pianet_T.jpg"
+author: "Greg Sullivan, SFZ by kinwie"
+license: "CC BY 3.0"
+source_url: "https://github.com/sfzinstruments/GregSullivan.E-Pianos.git"
+size: "8MB"
+content: "soundfonts/sfz/Pianos/Hohner Pianet T"
+description: |
+  Hohner Pianet T (type 2) electric piano, sampled by Greg Sullivan.
+
+  The Pianet T is a reed piano: sticky pads on the keys press on steel reeds, and passive electromagnetic pickups turn their vibration into sound. It has a short, percussive tone. This set is Greg Sullivan's version 1.3 (September 2004): 17 keys in two dynamics (soft and loud), plus a release sample for each key, 49 samples in all, as 16-bit FLAC. The SFZ stretches them over the keyboard.
+
+  The SFZ was mapped by kinwie, in format v2 with ARIA extensions, with the fixes listed on the author's page. It is part of Greg Sullivan's E-Pianos collection, published with his permission and the request for attribution. Please keep the credit: *Hohner Pianet T samples by Greg Sullivan, [sullivang.net](http://www.sullivang.net/), CC BY 3.0*.
+
+  **Controllers**
+
+  - CC7: Volume
+  - CC10: Pan
+  - CC72: Release
+  - CC99: Velocity tracking
+
+  The package installs only the Pianet T. The Yamaha CP80 and the Wurlitzer EP200 of the same collection are separate packages.
+
+  Image: Hohner Pianet by Formication, CC BY 2.0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hohner_Pianet.jpg)
