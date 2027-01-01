@@ -1,0 +1,11 @@
+title: "Perfomix Widget"
+version: "1.0.1"
+icon: "Art/zui_control_widget_performix.png"
+author: "gitnob"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/gitnob/performix.zyngui.git"
+size: "20 KB"
+content: "zynthian-plugins/lv2-widgets/performix.zyngui.lv2"
+description: |
+  Status widget for the Perfomix LV2 performance mixer: BPM with sync mode, and build-up progress with the active style.
+  Read-only half-height panel: change values with the four controller knobs and control pages as usual; it updates live.
