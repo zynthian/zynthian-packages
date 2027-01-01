@@ -1,0 +1,19 @@
+title: "SonoBus"
+version: "1.7.2"
+icon: "Art/zui_control_widget_sonobus.png"
+author: "Jesse Chappell / dmtry3"
+license: "GPL-3.0-or-later"
+source_url: "https://github.com/dmtry3/zynthian-sonobus.git"
+size: "30 MB"
+content: "zynthian-plugins/lv2/SonoBus.lv2"
+description: |
+  Low-latency peer-to-peer network audio streaming over LAN or Internet (AOO + Opus/PCM) with a native Zynthian UI widget.
+
+  Connect multiple musicians in private or public groups (`aoo.sonobus.net`, custom server, or direct LAN `IP:port`) and control everything directly from the Zynthian screen and encoders:
+
+  - **Connect**: Private groups (name, dice generator, optional password, custom server), live Public groups browser, Recent connections, and Direct P2P via Zynthian's on-screen keyboard.
+  - **Peers**: Individual peer volume, pan, mute/solo, send quality (Opus `16..256 kbps` or uncompressed PCM `16/24/32-bit`), receive jitter buffer (`Manual`, `Auto+`, `Auto`, `InitAuto` + `|<` reset), ping, latency, and packet drop stats.
+  - **Mix/FX**: Input gain, monitor (dry), output level, mono/stereo send, global mutes, Noise Gate/Expander, Compressor, Limiter, Polarity Invert, and 4-band Input Parametric EQ.
+  - **Tools**: Metronome (`BPM`, level, send to group, host sync), multi-track recording (`FLAC`/`WAV`/`OGG` to capture folder), and network settings (default codec/jitter buffer, UDP port, dynamic resampling).
+
+  Based on [SonoBus](https://github.com/sonosaurus/sonobus) by Jesse Chappell.
